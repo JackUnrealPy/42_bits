@@ -26,7 +26,7 @@ A collection of smaller projects completed as part of the 42 curriculum.
 ### Infrastructure
 
 - [inception](./inception) - A multi-container infrastructure project using Docker Compose, NGINX, WordPress and MariaDB, with TLS, persistent volumes and custom networking.  
-  **Usage:** Start the infrastructure using `docker compose up --build` from the project directory.
+  **Usage:** see project docs
 
 ### C++
 
