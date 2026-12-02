@@ -45,8 +45,8 @@ int	main(int argc, char **argv)
 	if (!init_vars(&vars))
 		return (del_map(vars.map), 0);
 	draw_all(&vars);
-	mlx_hook(vars.win, 2, 1L << 0, key_hook, &vars);
-	mlx_hook(vars.win, DestroyNotify, StructureNotifyMask, &close_game, &vars);
+	mlx_hook(vars.win, 2, 1L << 0, (int (*)())key_hook, &vars);
+	mlx_hook(vars.win, DestroyNotify, StructureNotifyMask, (int (*)())close_game, &vars);
 	mlx_loop(vars.mlx);
 	return (0);
 }

@@ -2,14 +2,16 @@ NAME = so_long
 
 all: $(NAME)
 
-CC = cc -Wall -Wextra -Werror 
+CC = cc  
 
 SRC = src/main.c \
 src/init.c src/hooks.c src/render.c src/close.c src/map_check.c \
 src/utils.c src/flood.c src/parse.c
 
-OBJ = $(patsubst src/%.c, src/%.o,$(SRC))
+OBJ = $(patsubst src/%.c, obj/%.o,$(SRC))
 RM = rm -rf
+
+MLX_DIR = minilibx-linux
 
 #Colors
 GREEN = \033[0;32m
@@ -21,11 +23,11 @@ RESET = \033[0m
 
 $(NAME): $(OBJ)
 	make -C includes
-	$(CC) $(OBJ) -lmlx -L/usr/lib -lXext -lX11 -lm -lz -o $(NAME) includes/libft.a
+	$(CC) $(OBJ) includes/libft.a  -L$(MLX_DIR) -lmlx -lXext -lX11 -lm -lz -lbsd -o $(NAME) 
 
 obj/%.o: src/%.c
 	@mkdir -p obj
-	$(CC) -I/usr/include -O3 -c $< -o $@
+	$(CC) -I$(MLX_DIR) -Iincludes -O3 -c $< -o $@
 
 # Clean up object files 
 clean:
@@ -61,8 +63,4 @@ testinvalid: $(INVALID)/*
 				funcheck -a ./so_long $${file} ; \
 		done
 
-debug:
-	make -C includes
-	$(CC) $(SRC) includes/libft.a -g -lmlx -L/usr/lib -lXext -lX11 -lm -lz 
-
-.PHONY: clean fclean re all debug
+.PHONY: clean fclean re all
